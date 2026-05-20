@@ -1,0 +1,2213 @@
+<!doctype html>
+<html lang="vi">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+        <title>KoreaStudy AI – Trợ Lý Du Học Hàn Quốc</title>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.js"></script>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap"
+            rel="stylesheet"
+        />
+        <style>
+            :root {
+              --red: #E8192C;
+              --red-dark: #B5101E;
+              --red-light: #FF4D5E;
+              --red-glow: rgba(232,25,44,0.18);
+              --blue: #003DA5;
+              --blue-dark: #002880;
+              --blue-light: #1A5BC4;
+              --blue-glow: rgba(0,61,165,0.18);
+              --bg: #F0F4FF;
+              --surface: #FFFFFF;
+              --surface2: #EEF2FF;
+              --text: #0D1533;
+              --text-muted: #6B7BB0;
+              --border: #D4DCFF;
+            }
+
+            * { box-sizing: border-box; margin: 0; padding: 0; }
+
+            body {
+              font-family: 'Be Vietnam Pro', 'Noto Sans KR', sans-serif;
+              background: var(--bg);
+              color: var(--text);
+              min-height: 100vh;
+              overflow-x: hidden;
+            }
+
+            /* Animated background */
+            .bg-animated {
+              position: fixed; inset: 0; z-index: 0; pointer-events: none;
+              background: linear-gradient(135deg, #F0F4FF 0%, #E8EEFF 40%, #FFF0F2 100%);
+              overflow: hidden;
+            }
+            .bg-animated::before {
+              content: '';
+              position: absolute;
+              width: 700px; height: 700px;
+              top: -200px; left: -200px;
+              background: radial-gradient(circle, rgba(0,61,165,0.10) 0%, transparent 70%);
+              animation: floatBlob1 12s ease-in-out infinite;
+            }
+            .bg-animated::after {
+              content: '';
+              position: absolute;
+              width: 600px; height: 600px;
+              bottom: -150px; right: -150px;
+              background: radial-gradient(circle, rgba(232,25,44,0.10) 0%, transparent 70%);
+              animation: floatBlob2 15s ease-in-out infinite;
+            }
+            @keyframes floatBlob1 { 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(60px,40px) scale(1.1)} }
+            @keyframes floatBlob2 { 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(-50px,-30px) scale(1.08)} }
+
+            /* HEADER */
+            .header {
+              background: linear-gradient(100deg, var(--blue-dark) 0%, var(--blue) 55%, var(--red-dark) 100%);
+              box-shadow: 0 4px 24px rgba(0,61,165,0.25);
+              position: relative; z-index: 10;
+            }
+            .header-inner {
+              max-width: 900px; margin: 0 auto;
+              padding: 0 16px;
+              display: flex; align-items: center; gap: 12px;
+              height: 64px;
+            }
+            .logo-wrap {
+              display: flex; align-items: center; gap: 10px;
+            }
+            .logo-icon {
+              width: 42px; height: 42px; border-radius: 12px;
+              background: rgba(255,255,255,0.15);
+              display: flex; align-items: center; justify-content: center;
+              font-size: 22px;
+              border: 1.5px solid rgba(255,255,255,0.25);
+              backdrop-filter: blur(8px);
+              flex-shrink: 0;
+            }
+            .logo-text { color: #fff; }
+            .logo-text h1 { font-size: 17px; font-weight: 800; letter-spacing: 0.5px; line-height: 1.2; }
+            .logo-text p { font-size: 11px; opacity: 0.75; font-weight: 400; }
+            .header-status {
+              margin-left: auto;
+              display: flex; align-items: center; gap: 6px;
+              color: rgba(255,255,255,0.85); font-size: 12px;
+            }
+            .status-dot {
+              width: 8px; height: 8px; border-radius: 50%;
+              background: #4ade80;
+              animation: pulse-dot 2s ease-in-out infinite;
+            }
+            @keyframes pulse-dot { 0%,100%{box-shadow:0 0 0 0 rgba(74,222,128,0.5)} 50%{box-shadow:0 0 0 5px rgba(74,222,128,0)} }
+
+            /* CHAT CONTAINER */
+            .chat-root {
+              position: relative; z-index: 1;
+              max-width: 900px; margin: 0 auto;
+              display: flex; flex-direction: column;
+              height: calc(100vh - 64px);
+              padding: 0;
+            }
+
+            /* WELCOME CARD */
+            .welcome-section {
+              padding: 20px 16px 8px;
+              animation: fadeUp 0.5s ease forwards;
+            }
+            .welcome-card {
+              background: var(--surface);
+              border-radius: 20px;
+              padding: 20px;
+              border: 1.5px solid var(--border);
+              box-shadow: 0 4px 20px rgba(0,61,165,0.08);
+              display: flex; align-items: flex-start; gap: 14px;
+            }
+            .welcome-avatar {
+              width: 52px; height: 52px; flex-shrink: 0;
+              border-radius: 50%;
+              background: linear-gradient(135deg, var(--blue) 30%, var(--red));
+              display: flex; align-items: center; justify-content: center;
+              font-size: 24px;
+              box-shadow: 0 4px 16px var(--blue-glow);
+            }
+            .welcome-text h2 { font-size: 16px; font-weight: 700; color: var(--blue-dark); margin-bottom: 4px; }
+            .welcome-text p { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+
+            /* QUICK QUESTIONS */
+            .quick-section {
+              padding: 8px 16px 4px;
+            }
+            .quick-label { font-size: 11px; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 8px; }
+            .quick-scroll {
+              display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px;
+              scrollbar-width: none;
+            }
+            .quick-scroll::-webkit-scrollbar { display: none; }
+            .quick-chip {
+              flex-shrink: 0;
+              background: var(--surface);
+              border: 1.5px solid var(--border);
+              color: var(--blue);
+              font-size: 12px; font-weight: 500;
+              padding: 7px 14px;
+              border-radius: 999px;
+              cursor: pointer;
+              transition: all 0.2s;
+              white-space: nowrap;
+              font-family: inherit;
+            }
+            .quick-chip:hover, .quick-chip:active {
+              background: var(--blue);
+              color: #fff;
+              border-color: var(--blue);
+              transform: scale(1.03);
+              box-shadow: 0 4px 12px var(--blue-glow);
+            }
+
+            /* MESSAGES */
+            .messages-wrap {
+              flex: 1; overflow-y: auto;
+              padding: 10px 16px 10px;
+              display: flex; flex-direction: column; gap: 14px;
+              scrollbar-width: thin;
+              scrollbar-color: var(--border) transparent;
+            }
+            .messages-wrap::-webkit-scrollbar { width: 4px; }
+            .messages-wrap::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+            .msg-row {
+              display: flex; gap: 10px; align-items: flex-end;
+              animation: fadeUp 0.35s ease forwards;
+            }
+            .msg-row.user { flex-direction: row-reverse; }
+
+            .msg-avatar {
+              width: 34px; height: 34px; border-radius: 50%; flex-shrink: 0;
+              display: flex; align-items: center; justify-content: center;
+              font-size: 16px;
+            }
+            .msg-avatar.bot {
+              background: linear-gradient(135deg, var(--blue) 0%, var(--blue-light) 100%);
+              box-shadow: 0 2px 8px var(--blue-glow);
+            }
+            .msg-avatar.user-av {
+              background: linear-gradient(135deg, var(--red-dark) 0%, var(--red-light) 100%);
+              box-shadow: 0 2px 8px var(--red-glow);
+            }
+
+            .msg-bubble {
+              max-width: calc(100% - 80px);
+              padding: 12px 16px;
+              border-radius: 18px;
+              font-size: 14px; line-height: 1.65;
+              position: relative;
+            }
+            .msg-bubble.bot {
+              background: var(--surface);
+              border: 1.5px solid var(--border);
+              border-bottom-left-radius: 4px;
+              box-shadow: 0 2px 12px rgba(0,61,165,0.06);
+              color: var(--text);
+            }
+            .msg-bubble.user {
+              background: linear-gradient(135deg, var(--blue) 0%, var(--blue-light) 100%);
+              color: #fff;
+              border-bottom-right-radius: 4px;
+              box-shadow: 0 4px 16px var(--blue-glow);
+            }
+            .msg-time { font-size: 10px; opacity: 0.55; margin-top: 4px; display: block; }
+            .msg-bubble.bot .msg-time { color: var(--text-muted); }
+            .msg-bubble.user .msg-time { color: rgba(255,255,255,0.7); text-align: right; }
+
+            /* Typing indicator */
+            .typing-bubble {
+              background: var(--surface);
+              border: 1.5px solid var(--border);
+              border-radius: 18px; border-bottom-left-radius: 4px;
+              padding: 14px 18px;
+              display: flex; align-items: center; gap: 5px;
+            }
+            .typing-dot {
+              width: 7px; height: 7px; border-radius: 50%;
+              background: var(--blue-light);
+              animation: typingBounce 1.2s ease-in-out infinite;
+            }
+            .typing-dot:nth-child(2) { animation-delay: 0.2s; background: linear-gradient(var(--blue), var(--red)); }
+            .typing-dot:nth-child(3) { animation-delay: 0.4s; background: var(--red-light); }
+            @keyframes typingBounce { 0%,60%,100%{transform:translateY(0)} 30%{transform:translateY(-6px)} }
+
+            /* Rich bot response elements */
+            .msg-section-title {
+              font-size: 13px; font-weight: 700; color: var(--blue);
+              display: flex; align-items: center; gap-5px;
+              margin-bottom: 6px; margin-top: 8px;
+            }
+            .msg-section-title:first-child { margin-top: 0; }
+            .msg-list { padding-left: 4px; }
+            .msg-list li {
+              font-size: 13px; margin-bottom: 4px; padding-left: 14px;
+              position: relative; color: var(--text);
+            }
+            .msg-list li::before { content: '•'; position: absolute; left: 0; color: var(--red); font-weight: 700; }
+            .msg-tag {
+              display: inline-block;
+              background: var(--surface2);
+              color: var(--blue);
+              font-size: 11px; font-weight: 600;
+              padding: 3px 10px; border-radius: 999px;
+              border: 1px solid var(--border);
+              margin: 2px 3px 2px 0;
+            }
+            .msg-highlight {
+              background: linear-gradient(90deg, rgba(0,61,165,0.08), rgba(232,25,44,0.06));
+              border-left: 3px solid var(--blue);
+              padding: 8px 12px;
+              border-radius: 0 8px 8px 0;
+              font-size: 13px;
+              margin: 6px 0;
+              color: var(--blue-dark);
+              font-weight: 500;
+            }
+
+            /* INPUT AREA */
+            .input-section {
+              padding: 10px 16px 16px;
+              background: var(--bg);
+              border-top: 1.5px solid var(--border);
+            }
+            .input-wrap {
+              display: flex; align-items: flex-end; gap: 10px;
+              background: var(--surface);
+              border: 2px solid var(--border);
+              border-radius: 20px;
+              padding: 8px 8px 8px 16px;
+              transition: all 0.25s;
+              box-shadow: 0 2px 12px rgba(0,61,165,0.06);
+            }
+            .input-wrap:focus-within {
+              border-color: var(--blue);
+              box-shadow: 0 0 0 4px var(--blue-glow), 0 4px 20px rgba(0,61,165,0.1);
+            }
+            #chatInput {
+              flex: 1; border: none; outline: none; resize: none;
+              font-family: inherit; font-size: 14px; color: var(--text);
+              background: transparent; max-height: 120px; min-height: 24px;
+              line-height: 1.5; padding: 4px 0;
+            }
+            #chatInput::placeholder { color: var(--text-muted); }
+            .send-btn {
+              width: 42px; height: 42px; flex-shrink: 0;
+              border-radius: 14px;
+              background: linear-gradient(135deg, var(--blue) 0%, var(--red) 100%);
+              border: none; cursor: pointer;
+              display: flex; align-items: center; justify-content: center;
+              color: #fff; font-size: 18px;
+              transition: all 0.2s;
+              box-shadow: 0 4px 14px rgba(0,61,165,0.3);
+            }
+            .send-btn:hover { transform: scale(1.08); box-shadow: 0 6px 20px rgba(0,61,165,0.4); }
+            .send-btn:active { transform: scale(0.96); }
+            .send-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+            /* Suggestion pills inside input bar */
+            .input-suggestions {
+              display: flex; gap: 6px; overflow-x: auto; padding: 6px 0 2px;
+              scrollbar-width: none;
+            }
+            .input-suggestions::-webkit-scrollbar { display: none; }
+            .sug-pill {
+              flex-shrink: 0;
+              font-family: inherit; font-size: 11.5px;
+              background: transparent;
+              border: 1.5px solid var(--red-light);
+              color: var(--red-dark);
+              padding: 4px 12px; border-radius: 999px; cursor: pointer;
+              transition: all 0.2s;
+              white-space: nowrap;
+            }
+            .sug-pill:hover { background: var(--red); color: #fff; border-color: var(--red); }
+
+            @keyframes fadeUp { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:translateY(0)} }
+
+            /* Scrollbar bottom anchor */
+            #bottomAnchor { height: 1px; }
+
+            /* Mobile adjustments */
+            @media (max-width: 640px) {
+              .header-inner { height: 58px; }
+              .welcome-card { padding: 14px; }
+              .welcome-avatar { width: 44px; height: 44px; font-size: 20px; }
+              .welcome-text h2 { font-size: 14px; }
+              .chat-root { height: calc(100dvh - 58px); }
+              .msg-bubble { font-size: 13.5px; max-width: calc(100% - 54px); }
+              .messages-wrap { gap: 10px; }
+            }
+
+            /* Tablet */
+            @media (min-width: 641px) and (max-width: 900px) {
+              .chat-root { padding: 0 8px; }
+            }
+        </style>
+    </head>
+    <body>
+        <div class="bg-animated"></div>
+
+        <!-- HEADER -->
+        <header class="header">
+            <div class="header-inner">
+                <div class="logo-wrap">
+                    <div class="logo-icon">🇰🇷</div>
+                    <div class="logo-text">
+                        <h1>KoreaStudy AI</h1>
+                        <p>Trợ lý tư vấn du học Hàn Quốc</p>
+                    </div>
+                </div>
+                <div class="header-status">
+                    <div class="status-dot"></div>
+                    <span>Đang hoạt động</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- MAIN CHAT -->
+        <div class="chat-root">
+            <!-- WELCOME -->
+            <div class="welcome-section" id="welcomeSection">
+                <div class="welcome-card">
+                    <div class="welcome-avatar">🤖</div>
+                    <div class="welcome-text">
+                        <h2>Xin chào! Tôi là trợ lý du học Hàn Quốc 🇰🇷</h2>
+                        <p>
+                            Tôi có thể giúp bạn tìm hiểu về học bổng, visa, chi phí sinh hoạt, trường đại học và mọi thứ
+                            liên quan đến du học Hàn Quốc. Hãy đặt câu hỏi nhé!
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QUICK CHIPS -->
+            <div class="quick-section" id="quickSection">
+                <div class="quick-label">💬 Câu hỏi phổ biến</div>
+                <div class="quick-scroll" id="quickChips"></div>
+            </div>
+
+            <!-- MESSAGES -->
+            <div class="messages-wrap" id="messagesWrap">
+                <div id="bottomAnchor"></div>
+            </div>
+
+            <!-- INPUT -->
+            <div class="input-section">
+                <div class="input-suggestions" id="inputSuggestions"></div>
+                <div class="input-wrap">
+                    <textarea id="chatInput" placeholder="Nhập câu hỏi về du học Hàn Quốc..." rows="1"></textarea>
+                    <button class="send-btn" id="sendBtn" title="Gửi">
+                        <svg
+                            width="18"
+                            height="18"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2.5"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        >
+                            <line x1="22" y1="2" x2="11" y2="13" />
+                            <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            // ===================== DATA =====================
+            const QA_DATA = [
+                {
+                    id: 1,
+                    keywords: ["xin chào", "hello", "chào", "nobrand"],
+                    question: "Nobrand có thể giúp gì cho tôi?",
+                    answer: {
+                        intro: "Xin chào bạn! Nobrand là nền tảng kết nối trực tiếp học sinh với các trường Đại học, Cao đẳng tại Hàn Quốc, giáo viên dạy tiếng Hàn và chuyên viên xử lý hồ sơ.",
+                        sections: [
+                            {
+                                title: "🎓 Dịch vụ du học Hàn Quốc",
+                                items: [
+                                    "Tư vấn chọn trường phù hợp",
+                                    "Xây dựng lộ trình du học",
+                                    "Tính toán chi phí du học",
+                                ],
+                            },
+                            {
+                                title: "📚 Học tiếng Hàn",
+                                items: ["Tìm giáo viên phù hợp", "Học online hoặc offline", "Luyện TOPIK và giao tiếp"],
+                            },
+                            {
+                                title: "📂 Hỗ trợ hồ sơ",
+                                items: ["Xử lý hồ sơ du học", "Hướng dẫn giấy tờ visa", "Kiểm tra và hoàn thiện hồ sơ"],
+                            },
+                            {
+                                title: "🧑‍🏫 Tư vấn chuyên sâu",
+                                items: [
+                                    "Tư vấn 1-1 với chuyên gia",
+                                    "Giải đáp lộ trình cá nhân",
+                                    "Hỗ trợ định hướng ngành học",
+                                ],
+                            },
+                        ],
+                        highlight: "Chọn 1 trong 4 mục trên để tôi tư vấn chính xác nhất cho bạn!",
+                        tags: ["Nobrand", "Du học Hàn Quốc", "Tiếng Hàn", "Hồ sơ"],
+                    },
+                },
+
+                {
+                    id: 2,
+                    keywords: ["độ tuổi du học", "bao nhiêu tuổi đi du học hàn", "độ tuổi", "du học hàn quốc"],
+                    question: "Học sinh ở độ tuổi nào có thể đi du học Hàn Quốc?",
+                    answer: {
+                        intro: "Điều kiện cơ bản để du học Hàn Quốc là đã tốt nghiệp THPT (12/12). Độ tuổi lý tưởng nhất thường từ 18–25 tuổi.",
+                        sections: [
+                            {
+                                title: "🎓 Điều kiện độ tuổi",
+                                items: [
+                                    "Đã tốt nghiệp THPT",
+                                    "Độ tuổi phù hợp từ 18–25",
+                                    "Có kế hoạch học tập rõ ràng",
+                                ],
+                            },
+                            {
+                                title: "👨‍👩‍👧 Trường hợp dưới 18 tuổi",
+                                items: [
+                                    "Cần phụ huynh ký cam kết",
+                                    "Có thể cần người giám hộ",
+                                    "Phải đảm bảo điều kiện pháp lý khi xuất cảnh",
+                                ],
+                            },
+                            {
+                                title: "⏰ Thời điểm chuẩn bị tốt nhất",
+                                items: [
+                                    "Bắt đầu từ lớp 11 hoặc 12",
+                                    "Chuẩn bị tiếng Hàn sớm",
+                                    "Hoàn thiện hồ sơ trước khi tốt nghiệp",
+                                ],
+                            },
+                        ],
+                        highlight:
+                            "Nếu bạn đang học lớp 11–12 thì đây là thời gian lý tưởng để chuẩn bị và có thể xuất cảnh ngay sau khi tốt nghiệp.",
+                        tags: ["Độ tuổi", "Du học Hàn Quốc", "THPT", "Lộ trình"],
+                    },
+                },
+
+                {
+                    id: 3,
+                    keywords: ["chi phí du học", "du học hàn bao nhiêu tiền", "chi phí", "học phí hàn quốc"],
+                    question: "Chi phí đi du học Hàn Quốc hết bao nhiêu?",
+                    answer: {
+                        intro: "Chi phí du học Hàn Quốc sẽ khác nhau tùy hệ học và trường bạn lựa chọn. Trung bình tổng chi phí thường dao động khoảng 150–190 triệu đồng (chưa bao gồm chứng minh tài chính).",
+                        sections: [
+                            {
+                                title: "💼 Phí dịch vụ công ty",
+                                items: [
+                                    "Tổng phí dịch vụ: 39.000.000 VNĐ",
+                                    "Đợt 1: 10.000.000 sau khi ký hợp đồng",
+                                    "Đợt 2: 29.000.000 sau khi đỗ Visa",
+                                ],
+                            },
+                            {
+                                title: "✈️ Chi phí học sinh tự chuẩn bị",
+                                items: [
+                                    "Vé máy bay khoảng 8.000.000 VNĐ",
+                                    "Học phí trường khoảng 70–110 triệu tùy trường",
+                                    "Ký túc xá khoảng 12–22 triệu tùy thời gian và trường",
+                                    "Phí xét tuyển khoảng 1–2 triệu",
+                                    "Bảo hiểm và giáo trình khoảng 3–5 triệu",
+                                    "Phí Visa khoảng 1.700.000 VNĐ",
+                                    "Khám sức khỏe khoảng 350–450 nghìn",
+                                    "Học tiếng Hàn tại Việt Nam",
+                                ],
+                            },
+                            {
+                                title: "🏦 Chứng minh tài chính",
+                                items: [
+                                    "Sổ tiết kiệm từ 230 triệu trở lên mở trước 6 tháng",
+                                    "Sổ đóng băng 8–10 triệu won sau khi đỗ phỏng vấn trường",
+                                    "Áp dụng tùy hệ D2 hoặc D4",
+                                ],
+                            },
+                        ],
+                        highlight:
+                            "Chi phí cao hay thấp phụ thuộc chủ yếu vào trường và hệ học bạn lựa chọn. Muốn biết chính xác, hãy cho tôi biết bạn dự định học hệ D2 hay D4 nhé!",
+                        tags: ["Chi phí", "Du học Hàn Quốc", "Tài chính", "Visa"],
+                    },
+                },
+
+                {
+                    id: 4,
+                    keywords: ["chứng minh tài chính", "sổ tiết kiệm du học", "tài chính du học"],
+                    question: "Chứng minh tài chính là gì? Tại sao phải làm?",
+                    answer: {
+                        intro: "Chứng minh tài chính là việc chứng minh gia đình có đủ điều kiện kinh tế để đảm bảo học sinh hoàn thành khóa học tại Hàn Quốc.",
+                        sections: [
+                            {
+                                title: "📌 Mục đích chứng minh tài chính",
+                                items: [
+                                    "Đảm bảo khả năng chi trả học tập và sinh hoạt",
+                                    "Giảm rủi ro bỏ học hoặc bỏ trốn",
+                                    "Tăng tỷ lệ đậu Visa",
+                                ],
+                            },
+                            {
+                                title: "💳 Các hình thức phổ biến",
+                                items: [
+                                    "Sổ tiết kiệm từ 230 triệu mở trước 6 tháng",
+                                    "Sổ đóng băng 8–10 triệu won",
+                                    "Áp dụng theo yêu cầu từng trường và từng hệ",
+                                ],
+                            },
+                        ],
+                        highlight: "Chứng minh tài chính ảnh hưởng đến 70–80% khả năng đậu Visa du học Hàn Quốc.",
+                        tags: ["Chứng minh tài chính", "Visa", "Sổ tiết kiệm", "Du học"],
+                    },
+                },
+
+                {
+                    id: 5,
+                    keywords: ["kinh doanh tự do", "không có bảng lương", "chứng minh tài chính kinh doanh"],
+                    question: "Gia đình kinh doanh tự do, không có bảng lương thì chứng minh tài chính thế nào?",
+                    answer: {
+                        intro: "Gia đình kinh doanh tự do vẫn có thể chứng minh tài chính bằng nhiều loại giấy tờ khác nhau.",
+                        sections: [
+                            {
+                                title: "📄 Hồ sơ có thể sử dụng",
+                                items: [
+                                    "Đăng ký kinh doanh",
+                                    "Giấy tờ nộp thuế nếu có",
+                                    "Hóa đơn xuất nhập hàng hóa",
+                                    "Sao kê ngân hàng 6 tháng gần nhất",
+                                    "Hình ảnh cửa hàng hoặc nơi kinh doanh",
+                                ],
+                            },
+                            {
+                                title: "✅ Lưu ý",
+                                items: [
+                                    "Đây là trường hợp khá phổ biến",
+                                    "Cần chứng minh nguồn thu nhập ổn định",
+                                    "Một số trường top 1 yêu cầu hồ sơ kỹ hơn",
+                                ],
+                            },
+                        ],
+                        highlight:
+                            "Đừng quá lo lắng nếu gia đình không có bảng lương cố định, Nobrand sẽ hỗ trợ hướng dẫn chi tiết cho bạn.",
+                        tags: ["Kinh doanh tự do", "Chứng minh tài chính", "Visa", "Du học"],
+                    },
+                },
+
+                {
+                    id: 6,
+                    keywords: ["vay tiền du học", "vay ngân hàng du học", "có nên vay"],
+                    question: "Có nên vay tiền ngân hàng để đi du học không?",
+                    answer: {
+                        intro: "Bạn chỉ nên vay tiền du học khi gia đình có khả năng tài chính ổn định để đảm bảo việc trả nợ lâu dài.",
+                        sections: [
+                            {
+                                title: "✅ Trường hợp nên vay",
+                                items: [
+                                    "Gia đình có nguồn thu nhập ổn định",
+                                    "Có kế hoạch trả lãi rõ ràng",
+                                    "Khoản vay không vượt quá 50% tổng chi phí",
+                                ],
+                            },
+                            {
+                                title: "⚠️ Rủi ro cần cân nhắc",
+                                items: [
+                                    "Áp lực tài chính lớn khi mới sang",
+                                    "Ảnh hưởng đến việc học",
+                                    "Không nên phụ thuộc vào việc làm thêm để trả nợ",
+                                ],
+                            },
+                        ],
+                        highlight:
+                            "Không nên vay với suy nghĩ sang Hàn làm thêm để trả nợ vì rủi ro và áp lực rất cao.",
+                        tags: ["Vay ngân hàng", "Chi phí", "Du học Hàn Quốc", "Tài chính"],
+                    },
+                },
+
+                {
+                    id: 7,
+                    keywords: ["phí ẩn du học", "chi phí phát sinh", "sinh hoạt phí"],
+                    question: "Có khoản phí ẩn nào ngoài học phí và tiền nhà không?",
+                    answer: {
+                        intro: "Ngoài học phí và ký túc xá, du học sinh cần chuẩn bị thêm một số khoản sinh hoạt và phát sinh khác.",
+                        sections: [
+                            {
+                                title: "💸 Các khoản phát sinh phổ biến",
+                                items: [
+                                    "Chi phí ăn uống và đi lại hàng tháng",
+                                    "Mua đồ dùng cá nhân trước khi đi",
+                                    "SIM điện thoại và internet",
+                                    "Chi phí đưa đón sân bay",
+                                    "Dự phòng bệnh tật hoặc thay đổi lịch trình",
+                                ],
+                            },
+                            {
+                                title: "📊 Lời khuyên",
+                                items: [
+                                    "Nên dự trù thêm chi phí phát sinh",
+                                    "Chuẩn bị ngân sách cho ít nhất 3–6 tháng đầu",
+                                    "Quản lý chi tiêu cá nhân hợp lý",
+                                ],
+                            },
+                        ],
+                        highlight: "Tôi có thể giúp bạn lập bảng dự toán chi phí cả năm cụ thể nếu cần.",
+                        tags: ["Chi phí phát sinh", "Sinh hoạt phí", "Du học Hàn Quốc"],
+                    },
+                },
+
+                {
+                    id: 8,
+                    keywords: ["chuyển tiền học phí", "đóng học phí hàn quốc", "chuyển tiền an toàn"],
+                    question: "Chuyển tiền đóng học phí ra nước ngoài bằng cách nào an toàn?",
+                    answer: {
+                        intro: "Có nhiều cách để chuyển tiền đóng học phí sang Hàn Quốc an toàn và phổ biến.",
+                        sections: [
+                            {
+                                title: "💳 Các hình thức phổ biến",
+                                items: [
+                                    "Nhờ người thân bên Hàn Quốc nộp hộ",
+                                    "Chuyển khoản qua ngân hàng",
+                                    "Nhờ công ty hỗ trợ nộp hộ",
+                                ],
+                            },
+                            {
+                                title: "✅ Ưu điểm",
+                                items: [
+                                    "Ngân hàng có biên lai rõ ràng",
+                                    "Người thân nộp hộ thường tiết kiệm phí hơn",
+                                    "Công ty hỗ trợ giúp thao tác nhanh và tiện lợi",
+                                ],
+                            },
+                        ],
+                        highlight: "Nobrand có hỗ trợ dịch vụ chuyển và nộp học phí an toàn nếu bạn cần hỗ trợ.",
+                        tags: ["Chuyển tiền", "Học phí", "Ngân hàng", "Du học Hàn Quốc"],
+                    },
+                },
+
+                {
+                    id: 9,
+                    keywords: ["bao lâu đi du học", "thời gian xuất cảnh", "mất bao lâu để bay"],
+                    question: "Từ khi đăng ký đến khi bay mất bao lâu?",
+                    answer: {
+                        intro: "Thời gian từ lúc đăng ký đến khi xuất cảnh du học Hàn Quốc thường kéo dài khoảng 3–6 tháng tùy hồ sơ và khu vực.",
+                        sections: [
+                            {
+                                title: "🛫 Lộ trình cơ bản",
+                                items: [
+                                    "Chọn trường và chuẩn bị hồ sơ",
+                                    "Học tiếng Hàn cơ bản",
+                                    "Nộp hồ sơ và phỏng vấn trường",
+                                    "Xin visa và chuẩn bị xuất cảnh",
+                                ],
+                            },
+                            {
+                                title: "⏰ Thời gian trung bình",
+                                items: [
+                                    "Miền Nam: tối thiểu khoảng 3 tháng",
+                                    "Miền Bắc: tối thiểu khoảng 3,5 tháng",
+                                    "Nên chuẩn bị trước ít nhất 4 tháng để an toàn",
+                                ],
+                            },
+                        ],
+                        highlight: "Bạn cho tôi biết dự định đi kỳ nào, tôi sẽ giúp bạn lập timeline cụ thể nhé!",
+                        tags: ["Lộ trình", "Xuất cảnh", "Visa", "Du học Hàn Quốc"],
+                    },
+                },
+
+                {
+                    id: 10,
+                    keywords: ["hồ sơ du học", "giấy tờ du học", "chuẩn bị hồ sơ"],
+                    question: "Một bộ hồ sơ cơ bản cần chuẩn bị gồm những gì?",
+                    answer: {
+                        intro: "Để làm hồ sơ du học Hàn Quốc, bạn cần chuẩn bị đầy đủ giấy tờ học tập, cá nhân và tài chính.",
+                        sections: [
+                            {
+                                title: "📚 Hồ sơ học tập",
+                                items: [
+                                    "Học bạ và bảng điểm gốc",
+                                    "Bằng tốt nghiệp THPT",
+                                    "Hộ chiếu còn hạn ít nhất 18 tháng",
+                                ],
+                            },
+                            {
+                                title: "🪪 Giấy tờ cá nhân",
+                                items: [
+                                    "CCCD của học sinh và phụ huynh",
+                                    "Giấy xác nhận cư trú hoặc CT07",
+                                    "Giấy khai sinh bản trích lục hoặc công chứng",
+                                    "Ảnh nền trắng 3.5x4.5",
+                                ],
+                            },
+                            {
+                                title: "💰 Hồ sơ tài chính",
+                                items: [
+                                    "Sổ tiết kiệm hoặc sổ đóng băng",
+                                    "Sổ đỏ, giấy đăng ký kinh doanh",
+                                    "Giấy tờ xe ô tô hoặc hồ sơ thuế nếu có",
+                                ],
+                            },
+                        ],
+                        highlight: "Bạn có thể gửi danh sách giấy tờ hiện tại để tôi kiểm tra xem còn thiếu gì nhé!",
+                        tags: ["Hồ sơ", "Giấy tờ", "Du học Hàn Quốc", "Visa"],
+                    },
+                },
+
+                {
+                    id: 11,
+                    keywords: ["gpa trung bình", "học lực trung bình", "trung bình khá du học"],
+                    question: "Học sinh trung bình khá có đi du học được không?",
+                    answer: {
+                        intro: "Hoàn toàn được! Học lực trung bình khá vẫn có cơ hội du học Hàn Quốc nếu hồ sơ tổng thể tốt.",
+                        sections: [
+                            {
+                                title: "📈 Cách tăng tỷ lệ đậu Visa",
+                                items: [
+                                    "Chuẩn bị TOPIK hoặc IELTS",
+                                    "Luyện phỏng vấn kỹ",
+                                    "Chứng minh tài chính rõ ràng",
+                                    "Viết thư động lực thuyết phục",
+                                ],
+                            },
+                            {
+                                title: "🎓 Lưu ý",
+                                items: [
+                                    "Nhiều trường D4 không yêu cầu GPA quá cao",
+                                    "Quan trọng là hồ sơ tổng thể",
+                                    "Có lộ trình học tập rõ ràng",
+                                ],
+                            },
+                        ],
+                        highlight: "Điểm số không phải yếu tố duy nhất quyết định khả năng du học.",
+                        tags: ["GPA", "Du học Hàn Quốc", "Visa", "Học lực"],
+                    },
+                },
+
+                {
+                    id: 12,
+                    keywords: ["rớt đại học", "thi trượt đại học", "ảnh hưởng hồ sơ"],
+                    question: "Bị rớt Đại học ở Việt Nam thì có ảnh hưởng đến hồ sơ du học không?",
+                    answer: {
+                        intro: "Việc rớt Đại học tại Việt Nam thường không ảnh hưởng đến hồ sơ du học Hàn Quốc.",
+                        sections: [
+                            {
+                                title: "📌 Tiêu chí xét hồ sơ",
+                                items: [
+                                    "Các trường chủ yếu xét học bạ THPT",
+                                    "Điểm thi Đại học không mang tính quyết định",
+                                    "Quan trọng là kế hoạch học tập rõ ràng",
+                                ],
+                            },
+                            {
+                                title: "✅ Điều cần chuẩn bị",
+                                items: ["Hồ sơ học tập đầy đủ", "Lộ trình học rõ ràng", "Tinh thần học tập nghiêm túc"],
+                            },
+                        ],
+                        highlight:
+                            "Điểm thi Đại học ở Việt Nam không phải yếu tố quyết định với hồ sơ du học Hàn Quốc.",
+                        tags: ["Rớt đại học", "Hồ sơ du học", "Du học Hàn Quốc"],
+                    },
+                },
+
+                {
+                    id: 13,
+                    keywords: ["đại học năm 1", "chuyển tiếp hàn quốc", "bảo lưu đại học"],
+                    question: "Đang học Đại học năm 1 ở Việt Nam có chuyển tiếp sang Hàn được không?",
+                    answer: {
+                        intro: "Hoàn toàn có thể chuyển hướng du học Hàn Quốc khi đang học Đại học năm 1 tại Việt Nam.",
+                        sections: [
+                            {
+                                title: "📄 Hồ sơ cần chuẩn bị",
+                                items: [
+                                    "Bảng điểm Đại học hiện tại",
+                                    "Xác nhận sinh viên hoặc thẻ sinh viên",
+                                    "Giấy bảo lưu nếu cần",
+                                ],
+                            },
+                            {
+                                title: "✅ Lợi ích",
+                                items: [
+                                    "Tránh bị gap year",
+                                    "Hồ sơ học tập liên tục hơn",
+                                    "Tăng độ tin cậy cho hồ sơ Visa",
+                                ],
+                            },
+                        ],
+                        highlight: "Bạn nên làm bảo lưu tại trường hiện tại để thuận lợi hơn cho hồ sơ.",
+                        tags: ["Chuyển tiếp", "Đại học", "Gap year", "Du học Hàn Quốc"],
+                    },
+                },
+
+                {
+                    id: 14,
+                    keywords: ["rớt visa", "từ chối visa", "visa nước khác"],
+                    question: "Đã từng bị từ chối visa nước khác thì có ảnh hưởng không?",
+                    answer: {
+                        intro: "Từng bị từ chối visa có ảnh hưởng nhưng không phải là rào cản tuyệt đối khi làm hồ sơ du học Hàn Quốc.",
+                        sections: [
+                            {
+                                title: "📌 Điều quan trọng",
+                                items: [
+                                    "Khai báo trung thực lịch sử visa",
+                                    "Giải thích rõ lý do bị từ chối",
+                                    "Chuẩn bị hồ sơ chặt chẽ hơn",
+                                ],
+                            },
+                            {
+                                title: "✅ Cách cải thiện hồ sơ",
+                                items: [
+                                    "Tăng độ mạnh tài chính",
+                                    "Có kế hoạch học tập rõ ràng",
+                                    "Luyện phỏng vấn kỹ hơn",
+                                ],
+                            },
+                        ],
+                        highlight:
+                            "Mỗi trường hợp sẽ có hướng xử lý khác nhau, tôi có thể hỗ trợ phân tích hồ sơ cụ thể cho bạn.",
+                        tags: ["Visa", "Từ chối visa", "Du học Hàn Quốc"],
+                    },
+                },
+
+                {
+                    id: 15,
+                    keywords: ["gap year", "năm trống", "nghỉ học lâu"],
+                    question: "Gap year có làm hồ sơ xấu đi không?",
+                    answer: {
+                        intro: "Gap year không phải vấn đề lớn nếu bạn giải thích hợp lý về khoảng thời gian đó.",
+                        sections: [
+                            {
+                                title: "✅ Gap year được chấp nhận khi",
+                                items: [
+                                    "Có học tiếng hoặc học kỹ năng",
+                                    "Có đi làm hoặc hoạt động tích cực",
+                                    "Có kế hoạch học tập rõ ràng",
+                                ],
+                            },
+                            {
+                                title: "📌 Lưu ý",
+                                items: [
+                                    "Gap year 1–2 năm là khá phổ biến",
+                                    "Cần giải thích logic và trung thực",
+                                    "Không nên để hồ sơ quá trống",
+                                ],
+                            },
+                        ],
+                        highlight: "Điều quan trọng không phải là gap year, mà là bạn đã làm gì trong thời gian đó.",
+                        tags: ["Gap year", "Hồ sơ du học", "Visa", "Du học Hàn Quốc"],
+                    },
+                },
+
+                {
+                    id: 16,
+                    keywords: ["tỷ lệ đậu visa", "đậu visa hàn", "visa du học hàn"],
+                    question: "Tỷ lệ đậu visa du học Hàn là bao nhiêu?",
+                    answer: {
+                        intro: "Nếu hồ sơ đầy đủ và tài chính rõ ràng, tỷ lệ đậu visa du học Hàn Quốc thường khá cao, khoảng 85–90% hoặc hơn.",
+                        sections: [
+                            {
+                                title: "✅ Yếu tố giúp tăng tỷ lệ đậu",
+                                items: [
+                                    "Hồ sơ đầy đủ và nhất quán",
+                                    "Tài chính rõ ràng, thuyết phục",
+                                    "Chuẩn bị phỏng vấn kỹ",
+                                ],
+                            },
+                            {
+                                title: "⚠️ Các lý do thường bị từ chối",
+                                items: [
+                                    "Thiếu giấy tờ hoặc thông tin không khớp",
+                                    "Tài chính yếu",
+                                    "Trả lời phỏng vấn thiếu tự tin",
+                                ],
+                            },
+                        ],
+                        highlight: "Nobrand luôn kiểm tra hồ sơ kỹ trước khi nộp để tối ưu tỷ lệ đậu visa cho bạn.",
+                        tags: ["Visa", "Tỷ lệ đậu", "Du học Hàn Quốc"],
+                    },
+                },
+
+                {
+                    id: 17,
+                    keywords: ["phỏng vấn visa", "câu hỏi visa", "phỏng vấn du học hàn"],
+                    question: "Phỏng vấn xin Visa thường hỏi những câu gì?",
+                    answer: {
+                        intro: "Phỏng vấn visa du học Hàn Quốc thường xoay quanh 3 nhóm câu hỏi chính.",
+                        sections: [
+                            {
+                                title: "👤 Thông tin cá nhân & học tập",
+                                items: ["Bạn tên gì?", "Tại sao chọn trường này?", "Bạn học ngành gì?"],
+                            },
+                            {
+                                title: "💰 Tài chính",
+                                items: [
+                                    "Ai là người chi trả học phí?",
+                                    "Thu nhập của bố mẹ thế nào?",
+                                    "Gia đình làm nghề gì?",
+                                ],
+                            },
+                            {
+                                title: "🎯 Kế hoạch tương lai",
+                                items: [
+                                    "Học xong bạn dự định làm gì?",
+                                    "Có ý định ở lại Hàn Quốc không?",
+                                    "Mục tiêu nghề nghiệp của bạn là gì?",
+                                ],
+                            },
+                        ],
+                        highlight: "Nobrand có hỗ trợ luyện phỏng vấn trước khi nộp visa để giúp bạn tự tin hơn.",
+                        tags: ["Phỏng vấn Visa", "Du học Hàn Quốc", "Visa"],
+                    },
+                },
+
+                {
+                    id: 18,
+                    keywords: ["rớt visa", "xin lại visa", "trượt visa hàn"],
+                    question: "Rớt Visa 1 lần thì có xin lại được không?",
+                    answer: {
+                        intro: "Hoàn toàn có thể xin lại visa sau khi bị từ chối lần đầu nếu bạn khắc phục được nguyên nhân trước đó.",
+                        sections: [
+                            {
+                                title: "📌 Các nguyên nhân thường gặp",
+                                items: [
+                                    "Tài chính chưa đủ mạnh",
+                                    "Trả lời phỏng vấn chưa tốt",
+                                    "Hồ sơ thiếu sót",
+                                    "Thông tin khai báo chưa nhất quán",
+                                ],
+                            },
+                            {
+                                title: "✅ Cách cải thiện",
+                                items: [
+                                    "Bổ sung sổ tiết kiệm hoặc sao kê",
+                                    "Luyện phỏng vấn kỹ hơn",
+                                    "Chuẩn bị lại hồ sơ đầy đủ",
+                                    "Điều chỉnh thông tin chính xác và thống nhất",
+                                ],
+                            },
+                        ],
+                        highlight:
+                            "Rớt visa lần đầu không phải là kết thúc — nhiều bạn đã đậu ở lần nộp tiếp theo nhờ chuẩn bị tốt hơn.",
+                        tags: ["Rớt Visa", "Xin lại Visa", "Du học Hàn Quốc"],
+                    },
+                },
+
+                {
+                    id: 19,
+                    keywords: ["giả giấy tờ", "làm giả tài chính", "hậu quả visa"],
+                    question: "Nếu bị phát hiện làm giả giấy tờ tài chính thì hậu quả thế nào?",
+                    answer: {
+                        intro: "Làm giả giấy tờ tài chính là hành vi rất nghiêm trọng và có thể ảnh hưởng lâu dài đến lịch sử visa của bạn.",
+                        sections: [
+                            {
+                                title: "⚠️ Hậu quả có thể gặp",
+                                items: [
+                                    "Hồ sơ bị từ chối ngay lập tức",
+                                    "Có thể bị cấm nhập cảnh Hàn Quốc",
+                                    "Ảnh hưởng đến lịch sử visa quốc tế",
+                                ],
+                            },
+                            {
+                                title: "✅ Giải pháp an toàn",
+                                items: [
+                                    "Chuẩn bị hồ sơ trung thực",
+                                    "Tư vấn phương án tài chính hợp pháp",
+                                    "Không sử dụng giấy tờ giả dưới bất kỳ hình thức nào",
+                                ],
+                            },
+                        ],
+                        highlight: "Nếu tài chính chưa đủ, hãy tìm giải pháp hợp pháp thay vì sử dụng giấy tờ giả.",
+                        tags: ["Tài chính", "Visa", "Giấy tờ giả", "Du học Hàn Quốc"],
+                    },
+                },
+
+                {
+                    id: 20,
+                    keywords: ["visa thẳng", "code visa", "trường top 1"],
+                    question: "Visa thẳng là gì? Khác gì với trường cấp thư mời?",
+                    answer: {
+                        intro: "Visa thẳng (cấp code) và trường cấp thư mời là 2 hình thức xét hồ sơ du học Hàn Quốc phổ biến hiện nay.",
+                        sections: [
+                            {
+                                title: "🚀 Visa thẳng (Cấp Code)",
+                                items: [
+                                    "Cục xuất nhập cảnh Hàn Quốc xét hồ sơ trực tiếp",
+                                    "Sau khi có code chỉ cần nộp visa tại Đại sứ quán",
+                                    "Thời gian xử lý thường khoảng 1 tuần",
+                                ],
+                            },
+                            {
+                                title: "📄 Trường cấp thư mời",
+                                items: [
+                                    "Học sinh nộp toàn bộ hồ sơ cho Đại sứ quán",
+                                    "Cần thư mời nhập học từ trường",
+                                    "Thời gian xét visa khoảng 3 tuần",
+                                ],
+                            },
+                        ],
+                        highlight: "Visa thẳng thường giúp rút ngắn thời gian xét hồ sơ hơn so với hình thức thư mời.",
+                        tags: ["Visa thẳng", "Code Visa", "Du học Hàn Quốc"],
+                    },
+                },
+
+                {
+                    id: 21,
+                    keywords: ["khám sức khỏe", "bệnh bị từ chối visa", "khám du học hàn"],
+                    question: "Khám sức khỏe du học khám ở đâu? Bệnh gì sẽ bị từ chối Visa?",
+                    answer: {
+                        intro: "Bạn nên khám sức khỏe tại các bệnh viện hoặc phòng khám được Đại sứ quán Hàn Quốc công nhận.",
+                        sections: [
+                            {
+                                title: "🏥 Nơi khám phổ biến",
+                                items: [
+                                    "Phòng khám Hồng Ngọc",
+                                    "Bệnh viện đa khoa tỉnh hoặc quận",
+                                    "Các cơ sở được Đại sứ quán chấp nhận",
+                                ],
+                            },
+                            {
+                                title: "🩺 Các bệnh cần lưu ý",
+                                items: [
+                                    "Lao phổi bắt buộc phải xét nghiệm",
+                                    "Một số trường yêu cầu tiêm phòng sởi",
+                                    "Nên khám và xử lý sớm nếu có vấn đề sức khỏe",
+                                ],
+                            },
+                        ],
+                        highlight: "Bạn nên gọi trước để đặt lịch khám và chuẩn bị hồ sơ y tế đầy đủ.",
+                        tags: ["Khám sức khỏe", "Visa", "Du học Hàn Quốc"],
+                    },
+                },
+
+                {
+                    id: 22,
+                    keywords: ["không biết tiếng hàn", "mất gốc tiếng hàn", "zero tiếng hàn"],
+                    question: "Không biết gì về tiếng Hàn, có đi du học được không?",
+                    answer: {
+                        intro: "Hoàn toàn được! Phần lớn du học sinh đều bắt đầu học tiếng Hàn từ con số 0.",
+                        sections: [
+                            {
+                                title: "📚 Lộ trình phổ biến",
+                                items: [
+                                    "3–4 tháng đầu học tiếng Hàn cơ bản tại Việt Nam",
+                                    "Sang Hàn học tiếng hệ D4 khoảng 1 năm",
+                                    "Đạt TOPIK 3 trở lên để vào Đại học",
+                                ],
+                            },
+                            {
+                                title: "✅ Lợi thế",
+                                items: [
+                                    "Không bắt buộc có IELTS nếu học hệ tiếng",
+                                    "Có thể học online hoặc offline trước khi đi",
+                                    "Nobrand hỗ trợ kết nối giáo viên tiếng Hàn phù hợp",
+                                ],
+                            },
+                        ],
+                        highlight: "Không biết tiếng Hàn vẫn có thể đi du học nếu bạn chuẩn bị lộ trình học sớm.",
+                        tags: ["Tiếng Hàn", "TOPIK", "Du học Hàn Quốc"],
+                    },
+                },
+
+                {
+                    id: 23,
+                    keywords: ["săn học bổng", "học bổng hàn quốc", "cách xin học bổng"],
+                    question: "Làm sao để săn được học bổng?",
+                    answer: {
+                        intro: "Để tăng khả năng nhận học bổng du học Hàn Quốc, bạn nên chuẩn bị từ sớm khoảng 1–2 năm.",
+                        sections: [
+                            {
+                                title: "🎓 Điều kiện quan trọng",
+                                items: [
+                                    "GPA từ 7.5 trở lên",
+                                    "TOPIK hoặc IELTS càng cao càng tốt",
+                                    "Có thư động lực (SOP) chất lượng",
+                                ],
+                            },
+                            {
+                                title: "🏆 Mức học bổng phổ biến",
+                                items: [
+                                    "TOPIK 4–6 có thể nhận học bổng 30–100%",
+                                    "IELTS 6.0+ thường áp dụng cho hệ D2",
+                                    "Học bổng chủ yếu dành cho hệ Đại học chính quy",
+                                ],
+                            },
+                        ],
+                        highlight: "Chuẩn bị ngoại ngữ và GPA càng sớm thì cơ hội nhận học bổng càng cao.",
+                        tags: ["Học bổng", "TOPIK", "IELTS", "Du học Hàn Quốc"],
+                    },
+                },
+
+                {
+                    id: 24,
+                    keywords: ["duy trì học bổng", "mất học bổng", "gpa học bổng"],
+                    question: "Học bổng có duy trì qua các năm không?",
+                    answer: {
+                        intro: "Học bổng tại Hàn Quốc có thể được duy trì nếu bạn giữ kết quả học tập tốt.",
+                        sections: [
+                            {
+                                title: "📌 Cách xét học bổng",
+                                items: [
+                                    "Kỳ đầu xét theo TOPIK hoặc IELTS",
+                                    "Các kỳ sau xét theo GPA học tập",
+                                    "Điểm GPA càng cao học bổng càng tốt",
+                                ],
+                            },
+                            {
+                                title: "⚠️ Lưu ý",
+                                items: [
+                                    "Có thể mất học bổng nếu GPA giảm",
+                                    "Trượt học bổng 1 kỳ vẫn có thể lấy lại",
+                                    "Cần duy trì thái độ học tập nghiêm túc",
+                                ],
+                            },
+                        ],
+                        highlight: "Học bổng không cố định vĩnh viễn mà phụ thuộc vào kết quả học tập từng kỳ.",
+                        tags: ["Học bổng", "GPA", "Du học Hàn Quốc"],
+                    },
+                },
+
+                {
+                    id: 25,
+                    keywords: ["chứng chỉ học bổng", "topik học bổng", "ielts học bổng"],
+                    question: "Xin học bổng cần chứng chỉ ngoại ngữ gì?",
+                    answer: {
+                        intro: "Để xin học bổng du học Hàn Quốc hệ D2, bạn thường cần TOPIK hoặc IELTS.",
+                        sections: [
+                            {
+                                title: "📚 Các chứng chỉ phổ biến",
+                                items: [
+                                    "TOPIK cấp 3–6",
+                                    "IELTS từ 6.0 trở lên",
+                                    "Một số trường có thể yêu cầu thêm phỏng vấn",
+                                ],
+                            },
+                            {
+                                title: "🏆 Mức học bổng tương ứng",
+                                items: [
+                                    "TOPIK càng cao học bổng càng lớn",
+                                    "TOPIK 4–6 có thể nhận 30–100%",
+                                    "IELTS chủ yếu áp dụng cho hệ D2",
+                                ],
+                            },
+                        ],
+                        highlight: "Ngoại ngữ là yếu tố rất quan trọng khi xét học bổng du học Hàn Quốc.",
+                        tags: ["Học bổng", "TOPIK", "IELTS", "Du học Hàn Quốc"],
+                    },
+                },
+
+                {
+                    id: 26,
+                    keywords: ["trượt học bổng", "nộp lại học bổng", "xin lại học bổng"],
+                    question: "Trượt học bổng thì có được nộp lại năm sau không?",
+                    answer: {
+                        intro: "Hoàn toàn có thể nộp lại học bổng ở các kỳ hoặc năm tiếp theo.",
+                        sections: [
+                            {
+                                title: "✅ Cách tăng cơ hội lần sau",
+                                items: ["Nâng điểm GPA", "Cải thiện TOPIK hoặc IELTS", "Chuẩn bị thư động lực tốt hơn"],
+                            },
+                            {
+                                title: "📌 Thực tế",
+                                items: [
+                                    "Nhiều bạn trượt lần đầu do chuẩn bị chưa đủ",
+                                    "Lần sau vẫn có thể nhận học bổng lớn",
+                                    "Quan trọng là cải thiện hồ sơ",
+                                ],
+                            },
+                        ],
+                        highlight:
+                            "Trượt học bổng không phải kết thúc, bạn hoàn toàn có thể thử lại với hồ sơ tốt hơn.",
+                        tags: ["Học bổng", "TOPIK", "Du học Hàn Quốc"],
+                    },
+                },
+
+                {
+                    id: 27,
+                    keywords: ["chọn trường top", "trường phù hợp", "nên chọn trường nào"],
+                    question: "Nên chọn trường Top hay trường phù hợp?",
+                    answer: {
+                        intro: "Việc chọn trường Top hay trường phù hợp phụ thuộc vào năng lực học tập và điều kiện tài chính của bạn.",
+                        sections: [
+                            {
+                                title: "🏆 Khi nên chọn trường Top",
+                                items: ["Học lực tốt", "Tài chính ổn định", "Không quá phụ thuộc làm thêm"],
+                            },
+                            {
+                                title: "📌 Khi nên chọn trường phù hợp",
+                                items: ["GPA trung bình", "Cần làm thêm để trang trải", "Muốn ổn định thời gian đầu"],
+                            },
+                        ],
+                        highlight: "Nhiều bạn chọn trường phù hợp trước rồi chuyển lên trường tốt hơn sau khi ổn định.",
+                        tags: ["Trường Top", "Du học Hàn Quốc", "Chọn trường"],
+                    },
+                },
+
+                {
+                    id: 28,
+                    keywords: ["ngành dễ định cư", "ngành dễ xin việc", "ngành hot hàn quốc"],
+                    question: "Xu hướng ngành nghề nào dễ xin việc và định cư tại Hàn Quốc hiện nay?",
+                    answer: {
+                        intro: "Một số ngành tại Hàn Quốc hiện có nhu cầu tuyển dụng cao và cơ hội định cư tốt.",
+                        sections: [
+                            {
+                                title: "💻 Nhóm ngành kỹ thuật",
+                                items: ["IT và lập trình", "Cơ khí", "Điện tử và xây dựng"],
+                            },
+                            {
+                                title: "🏥 Nhóm ngành dịch vụ & sức khỏe",
+                                items: [
+                                    "Điều dưỡng và chăm sóc sức khỏe",
+                                    "Nhà hàng khách sạn",
+                                    "Nông nghiệp công nghệ cao",
+                                ],
+                            },
+                            {
+                                title: "📈 Nhóm ngành kinh doanh",
+                                items: ["Quản trị kinh doanh", "Tài chính quốc tế", "Marketing quốc tế"],
+                            },
+                        ],
+                        highlight: "Các ngành IT và kỹ thuật hiện là nhóm được ưu tiên visa và định cư tại Hàn Quốc.",
+                        tags: ["Ngành nghề", "Định cư", "IT", "Du học Hàn Quốc"],
+                    },
+                },
+
+                {
+                    id: 29,
+                    keywords: ["làm thêm hàn quốc", "du học sinh làm thêm", "đi làm thêm"],
+                    question: "Du học sinh có được đi làm thêm để tự trang trải chi phí không?",
+                    answer: {
+                        intro: "Du học sinh tại Hàn Quốc được phép đi làm thêm nhưng cần tuân thủ quy định theo từng loại visa.",
+                        sections: [
+                            {
+                                title: "💼 Quy định theo hệ học",
+                                items: [
+                                    "Hệ D4 được làm thêm sau 6 tháng nhập cảnh",
+                                    "Hệ D4 tối đa 20 giờ/tuần trong kỳ học",
+                                    "Hệ D2 được làm thêm ngay sau nhập cảnh",
+                                ],
+                            },
+                            {
+                                title: "💰 Thu nhập làm thêm",
+                                items: [
+                                    "Lương trung bình khoảng 10.000–13.000 won/giờ",
+                                    "Nhiều bạn tự trang trải được sinh hoạt phí",
+                                    "Có thể làm nhiều hơn trong kỳ nghỉ",
+                                ],
+                            },
+                            {
+                                title: "📄 Điều kiện cần có",
+                                items: ["Thẻ người nước ngoài", "Đăng ký làm thêm hợp pháp", "Xác nhận từ trường học"],
+                            },
+                        ],
+                        highlight: "Làm thêm giúp giảm áp lực tài chính nhưng vẫn cần ưu tiên việc học.",
+                        tags: ["Làm thêm", "Visa D4", "Visa D2", "Du học Hàn Quốc"],
+                    },
+                },
+
+                {
+                    id: 30,
+                    keywords: ["chi phí seoul", "sinh hoạt seoul", "tỉnh lẻ hàn quốc"],
+                    question: "Chi phí sinh hoạt ở thành phố lớn Seoul và tỉnh lẻ chênh lệch nhiều không?",
+                    answer: {
+                        intro: "Chi phí sinh hoạt giữa Seoul và các tỉnh lẻ tại Hàn Quốc có thể chênh lệch khoảng 15–30%.",
+                        sections: [
+                            {
+                                title: "🏙️ Seoul",
+                                items: [
+                                    "Tiền phòng cao hơn",
+                                    "Ăn uống và đi lại đắt hơn",
+                                    "Nhiều cơ hội làm thêm và giao lưu quốc tế",
+                                ],
+                            },
+                            {
+                                title: "🌿 Tỉnh lẻ",
+                                items: [
+                                    "Chi phí sinh hoạt thấp hơn",
+                                    "Ít áp lực tài chính hơn",
+                                    "Ít việc làm thêm và hoạt động quốc tế hơn",
+                                ],
+                            },
+                        ],
+                        highlight:
+                            "Nhiều du học sinh chọn tỉnh lẻ thời gian đầu để tiết kiệm chi phí rồi chuyển lên Seoul sau.",
+                        tags: ["Seoul", "Sinh hoạt phí", "Du học Hàn Quốc"],
+                    },
+                },
+
+                {
+                    id: 31,
+                    keywords: ["mang đồ ăn sang hàn", "hải quan hàn quốc", "thực phẩm bị cấm"],
+                    question: "Có bị cấm mang thực phẩm từ Việt Nam sang không?",
+                    answer: {
+                        intro: "Hàn Quốc kiểm tra thực phẩm nhập cảnh rất nghiêm ngặt nên cần chú ý kỹ trước khi mang theo.",
+                        sections: [
+                            {
+                                title: "❌ Những thực phẩm không nên mang",
+                                items: [
+                                    "Thịt động vật và các sản phẩm từ thịt",
+                                    "Trái cây tươi",
+                                    "Hạt giống",
+                                    "Sản phẩm động vật chưa qua xử lý",
+                                ],
+                            },
+                            {
+                                title: "✅ Thực phẩm nên mang",
+                                items: ["Mì gói", "Đồ khô đóng gói", "Cá khô hoặc đồ hộp"],
+                            },
+                        ],
+                        highlight: "Hải quan có thể phạt rất nặng nếu phát hiện thực phẩm bị cấm.",
+                        tags: ["Hải quan", "Thực phẩm", "Du học Hàn Quốc"],
+                    },
+                },
+
+                {
+                    id: 32,
+                    keywords: ["mang tiền mặt", "bao nhiêu tiền sang hàn", "tiền mặt du học"],
+                    question: "Nên mang theo bao nhiêu tiền mặt khi bay?",
+                    answer: {
+                        intro: "Theo quy định, bạn có thể mang tối đa 5.000 USD hoặc tương đương mà không cần khai báo hải quan.",
+                        sections: [
+                            {
+                                title: "💵 Mức tiền nên mang",
+                                items: [
+                                    "Khoảng 1–2 triệu won cho thời gian đầu",
+                                    "Đủ chi phí ăn ở và đi lại ban đầu",
+                                    "Không nên mang quá nhiều tiền mặt",
+                                ],
+                            },
+                            {
+                                title: "📌 Lưu ý",
+                                items: [
+                                    "Nên chia tiền thành nhiều phần",
+                                    "Giữ tiền cẩn thận khi di chuyển",
+                                    "Ưu tiên thanh toán qua ngân hàng sau khi ổn định",
+                                ],
+                            },
+                        ],
+                        highlight: "Nếu đã đóng học phí và ký túc xá trước thì chỉ cần mang tiền sinh hoạt ban đầu.",
+                        tags: ["Tiền mặt", "Xuất cảnh", "Du học Hàn Quốc"],
+                    },
+                },
+
+                {
+                    id: 33,
+                    keywords: ["mở tài khoản ngân hàng", "ngân hàng hàn quốc", "tài khoản du học sinh"],
+                    question: "Sang đó mở tài khoản ngân hàng bằng cách nào?",
+                    answer: {
+                        intro: "Sau khi có thẻ người nước ngoài, du học sinh có thể mở tài khoản ngân hàng tại Hàn Quốc.",
+                        sections: [
+                            {
+                                title: "🏦 Cách mở tài khoản",
+                                items: [
+                                    "Ra trực tiếp ngân hàng gần nơi ở",
+                                    "Mở tại các ngân hàng lớn như Shinhan, KB, Woori",
+                                    "Một số trường hỗ trợ mở tài khoản tập thể",
+                                ],
+                            },
+                            {
+                                title: "📄 Giấy tờ thường cần",
+                                items: ["Hộ chiếu", "Thẻ người nước ngoài", "Giấy xác nhận sinh viên"],
+                            },
+                        ],
+                        highlight: "Các trường thường hướng dẫn rất chi tiết trong tuần lễ nhập học.",
+                        tags: ["Ngân hàng", "Tài khoản", "Du học Hàn Quốc"],
+                    },
+                },
+
+                {
+                    id: 34,
+                    keywords: ["mang quần áo", "đồ mùa đông hàn quốc", "chuẩn bị hành lý"],
+                    question: "Quần áo nên mang theo thế nào?",
+                    answer: {
+                        intro: "Bạn chỉ nên mang quần áo cơ bản và không cần mang quá nhiều đồ mùa đông từ Việt Nam.",
+                        sections: [
+                            {
+                                title: "🧥 Nên mang",
+                                items: ["1–2 áo khoác nhẹ", "Áo len cơ bản", "Quần jean và đồ mặc hằng ngày"],
+                            },
+                            {
+                                title: "❄️ Vì sao không nên mang nhiều đồ đông",
+                                items: [
+                                    "Mua tại Hàn thường rẻ và hợp thời tiết hơn",
+                                    "Áo khoác tại Hàn chống lạnh và tuyết tốt hơn",
+                                    "Hành lý sẽ gọn nhẹ hơn",
+                                ],
+                            },
+                        ],
+                        highlight: "Mặc nhiều lớp (layering) là cách giữ ấm hiệu quả nhất tại Hàn Quốc.",
+                        tags: ["Quần áo", "Mùa đông", "Du học Hàn Quốc"],
+                    },
+                },
+
+                {
+                    id: 35,
+                    keywords: ["nữ đi du học", "an toàn hàn quốc", "du học sinh nữ"],
+                    question: "Học sinh nữ đi một mình có an toàn không?",
+                    answer: {
+                        intro: "Hàn Quốc được đánh giá là một trong những quốc gia an toàn nhất dành cho du học sinh, đặc biệt là nữ giới.",
+                        sections: [
+                            {
+                                title: "🛡️ Điểm an toàn tại Hàn Quốc",
+                                items: [
+                                    "Hệ thống camera an ninh dày đặc",
+                                    "Giao thông công cộng phát triển",
+                                    "Người dân nhìn chung thân thiện",
+                                ],
+                            },
+                            {
+                                title: "⚠️ Lưu ý cần nhớ",
+                                items: [
+                                    "Không đi một mình khuya ở nơi vắng",
+                                    "Lưu số khẩn cấp 112 và 119",
+                                    "Kết nối với hội du học sinh Việt Nam",
+                                ],
+                            },
+                        ],
+                        highlight:
+                            "Chỉ cần cẩn thận cơ bản và chủ động kết nối cộng đồng, nữ du học sinh hoàn toàn có thể sống an toàn tại Hàn Quốc.",
+                        tags: ["An toàn", "Du học sinh nữ", "Hàn Quốc"],
+                    },
+                },
+
+                {
+                    id: 36,
+                    keywords: ["sốc văn hóa", "culture shock", "nhớ nhà"],
+                    question: "Sốc văn hóa (Culture Shock) là gì? Làm sao vượt qua?",
+                    answer: {
+                        intro: "Culture Shock là cảm giác cô đơn, lạc lõng hoặc nhớ nhà khi phải sống trong môi trường hoàn toàn mới.",
+                        sections: [
+                            {
+                                title: "🌏 Nguyên nhân phổ biến",
+                                items: ["Khác biệt ngôn ngữ", "Đồ ăn và thời tiết khác lạ", "Phong cách giao tiếp mới"],
+                            },
+                            {
+                                title: "🤝 Cách vượt qua",
+                                items: [
+                                    "Tham gia câu lạc bộ và hoạt động trường",
+                                    "Kết bạn với sinh viên quốc tế",
+                                    "Duy trì sinh hoạt điều độ",
+                                    "Liên lạc gia đình thường xuyên",
+                                ],
+                            },
+                        ],
+                        highlight:
+                            "Hầu hết du học sinh đều trải qua culture shock trong 1–3 tháng đầu và sẽ thích nghi dần theo thời gian.",
+                        tags: ["Culture Shock", "Du học sinh", "Hàn Quốc"],
+                    },
+                },
+
+                {
+                    id: 37,
+                    keywords: ["ốm ở hàn", "khám bệnh hàn quốc", "bảo hiểm du học"],
+                    question: "Bị ốm ở nước ngoài thì đi khám bệnh thế nào?",
+                    answer: {
+                        intro: "Khi bị ốm tại Hàn Quốc, du học sinh nên liên hệ phòng y tế của trường trước để được hỗ trợ.",
+                        sections: [
+                            {
+                                title: "🏥 Hỗ trợ từ trường",
+                                items: [
+                                    "Health Center hỗ trợ khám cơ bản",
+                                    "Chi phí thấp hoặc miễn phí",
+                                    "Có hỗ trợ thông dịch cho sinh viên quốc tế",
+                                ],
+                            },
+                            {
+                                title: "📄 Lưu ý quan trọng",
+                                items: [
+                                    "Nên mua bảo hiểm y tế trước khi sang",
+                                    "Chi phí bệnh viện tại Hàn khá cao",
+                                    "Giữ thông tin bảo hiểm luôn sẵn sàng",
+                                ],
+                            },
+                        ],
+                        highlight: "Bảo hiểm y tế là thứ rất quan trọng khi du học tại Hàn Quốc.",
+                        tags: ["Bảo hiểm", "Khám bệnh", "Du học Hàn Quốc"],
+                    },
+                },
+
+                {
+                    id: 38,
+                    keywords: ["ký túc xá", "thuê nhà ngoài", "ở đâu khi du học"],
+                    question: "Nên ở Ký túc xá hay thuê nhà ngoài?",
+                    answer: {
+                        intro: "Với du học sinh mới sang Hàn Quốc, ký túc xá thường là lựa chọn an toàn và thuận tiện nhất.",
+                        sections: [
+                            {
+                                title: "🏫 Lợi ích ở ký túc xá",
+                                items: ["Có hỗ trợ khi mới sang", "An toàn và gần trường", "Dễ làm quen bạn mới"],
+                            },
+                            {
+                                title: "🏠 Khi nào nên thuê ngoài",
+                                items: [
+                                    "Sau khi đã ổn định cuộc sống",
+                                    "Muốn chủ động không gian hơn",
+                                    "Có thể tiết kiệm chi phí nếu ở ghép",
+                                ],
+                            },
+                        ],
+                        highlight: "Nên ở ký túc xá ít nhất kỳ đầu để thích nghi môi trường mới dễ dàng hơn.",
+                        tags: ["Ký túc xá", "Nhà thuê", "Du học Hàn Quốc"],
+                    },
+                },
+
+                {
+                    id: 39,
+                    keywords: ["mùa đông hàn quốc", "âm độ", "thời tiết hàn quốc"],
+                    question: "Thời tiết âm độ có chịu nổi không?",
+                    answer: {
+                        intro: "Mùa đông Hàn Quốc khá lạnh nhưng hoàn toàn có thể thích nghi nếu chuẩn bị đúng cách.",
+                        sections: [
+                            {
+                                title: "❄️ Đặc điểm mùa đông",
+                                items: [
+                                    "Nhiệt độ có thể xuống -10 đến -15°C",
+                                    "Có tuyết vào mùa đông",
+                                    "Không khí khô và lạnh",
+                                ],
+                            },
+                            {
+                                title: "🔥 Vì sao vẫn chịu được",
+                                items: [
+                                    "Trong nhà và tàu xe đều có sưởi",
+                                    "Chỉ lạnh khi di chuyển ngoài trời",
+                                    "Mặc nhiều lớp giúp giữ ấm hiệu quả",
+                                ],
+                            },
+                        ],
+                        highlight: "Layering là cách mặc phổ biến giúp giữ ấm rất hiệu quả tại Hàn Quốc.",
+                        tags: ["Mùa đông", "Thời tiết", "Du học Hàn Quốc"],
+                    },
+                },
+
+                {
+                    id: 40,
+                    keywords: ["mua ô tô hàn quốc", "xe cũ hàn quốc", "du học sinh mua xe"],
+                    question: "Có nên mua ô tô cũ khi đi du học không?",
+                    answer: {
+                        intro: "Việc mua ô tô cũ khi du học Hàn Quốc phụ thuộc nhiều vào khu vực bạn sinh sống.",
+                        sections: [
+                            {
+                                title: "🏙️ Ở thành phố lớn",
+                                items: [
+                                    "Không cần thiết tại Seoul hoặc Busan",
+                                    "Giao thông công cộng rất thuận tiện",
+                                    "Chi phí gửi xe và bảo hiểm khá cao",
+                                ],
+                            },
+                            {
+                                title: "🚗 Ở tỉnh lẻ",
+                                items: [
+                                    "Có thể cần cho công việc hoặc đi lại",
+                                    "Xe cũ tại Hàn khá rẻ",
+                                    "Cần tính thêm xăng và bảo trì",
+                                ],
+                            },
+                        ],
+                        highlight:
+                            "Du học sinh ở thành phố lớn thường không cần mua ô tô vì hệ thống tàu điện rất phát triển.",
+                        tags: ["Ô tô", "Xe cũ", "Du học Hàn Quốc"],
+                    },
+                },
+
+                {
+                    id: 41,
+                    keywords: ["ở lại hàn quốc", "làm việc sau tốt nghiệp", "định cư hàn quốc"],
+                    question: "Học xong có thể ở lại Hàn Quốc làm việc không?",
+                    answer: {
+                        intro: "Sau khi tốt nghiệp, du học sinh hoàn toàn có thể ở lại Hàn Quốc để làm việc nếu đáp ứng đủ điều kiện visa.",
+                        sections: [
+                            {
+                                title: "💼 Lộ trình phổ biến",
+                                items: [
+                                    "Trong thời gian học tìm cơ hội thực tập",
+                                    "Sau tốt nghiệp chuyển visa D10 để tìm việc",
+                                    "Có việc làm thì chuyển sang visa E7 hoặc E9",
+                                ],
+                            },
+                            {
+                                title: "🏡 Cơ hội định cư",
+                                items: [
+                                    "Sau nhiều năm làm việc có thể xin visa F2 hoặc F5",
+                                    "Ngành kỹ thuật và IT có tỷ lệ ở lại cao",
+                                    "Điều dưỡng cũng là nhóm ngành được ưu tiên",
+                                ],
+                            },
+                        ],
+                        highlight:
+                            "Các ngành kỹ thuật, IT và điều dưỡng hiện có cơ hội ở lại làm việc và định cư tốt nhất tại Hàn Quốc.",
+                        tags: ["Định cư", "Visa E7", "Visa D10", "Du học Hàn Quốc"],
+                    },
+                },
+
+                {
+                    id: 42,
+                    keywords: ["học thạc sĩ", "thạc sĩ hàn quốc", "đi làm rồi học"],
+                    question: "Nên học Thạc sĩ ngay sau Đại học hay đi làm rồi mới học?",
+                    answer: {
+                        intro: "Việc học Thạc sĩ ngay hay đi làm trước phụ thuộc vào định hướng cá nhân và mục tiêu nghề nghiệp của bạn.",
+                        sections: [
+                            {
+                                title: "🎓 Khi nên học tiếp ngay",
+                                items: [
+                                    "Đã có kế hoạch học tập rõ ràng",
+                                    "Muốn học chuyên sâu liên tục",
+                                    "Không muốn bị gián đoạn việc học",
+                                ],
+                            },
+                            {
+                                title: "💼 Khi nên đi làm trước",
+                                items: [
+                                    "Chưa xác định rõ định hướng",
+                                    "Muốn trải nghiệm thị trường lao động",
+                                    "Muốn tích lũy kinh nghiệm thực tế",
+                                ],
+                            },
+                        ],
+                        highlight:
+                            "Kinh nghiệm làm việc thực tế tại Hàn Quốc cũng là lợi thế lớn khi xin việc sau này.",
+                        tags: ["Thạc sĩ", "Việc làm", "Du học Hàn Quốc"],
+                    },
+                },
+
+                {
+                    id: 43,
+                    keywords: ["chuyển ngành", "đổi ngành học", "học lại ngành"],
+                    question: "Chuyển ngành khi đang học có được không?",
+                    answer: {
+                        intro: "Du học sinh có thể chuyển ngành tại Hàn Quốc nhưng cần cân nhắc kỹ trước khi quyết định.",
+                        sections: [
+                            {
+                                title: "⚠️ Những điều cần lưu ý",
+                                items: [
+                                    "Có thể phải học lại từ đầu",
+                                    "Tăng thêm thời gian và chi phí",
+                                    "Ảnh hưởng tiến độ visa nếu kéo dài",
+                                ],
+                            },
+                            {
+                                title: "✅ Trước khi quyết định",
+                                items: [
+                                    "Trao đổi với phòng đào tạo",
+                                    "Tìm hiểu điều kiện chuyển ngành",
+                                    "Tham khảo tư vấn từ trung tâm hỗ trợ",
+                                ],
+                            },
+                        ],
+                        highlight:
+                            "Nếu cảm thấy ngành học không phù hợp, hãy tìm hiểu kỹ trước khi quyết định chuyển ngành.",
+                        tags: ["Chuyển ngành", "Visa", "Du học Hàn Quốc"],
+                    },
+                },
+
+                {
+                    id: 44,
+                    keywords: ["bố mẹ sang hàn", "thăm con du học", "visa thăm thân"],
+                    question: "Bố mẹ có được sang thăm không?",
+                    answer: {
+                        intro: "Bố mẹ hoàn toàn có thể sang Hàn Quốc thăm con theo diện visa du lịch hoặc thăm thân.",
+                        sections: [
+                            {
+                                title: "✈️ Hình thức phổ biến",
+                                items: [
+                                    "Xin Visitor Visa để sang thăm",
+                                    "Thời gian lưu trú thường khoảng 30 ngày",
+                                    "Áp dụng khi con trên 18 tuổi",
+                                ],
+                            },
+                            {
+                                title: "📄 Trường hợp đặc biệt",
+                                items: [
+                                    "Có thể xin visa khẩn cấp nếu con ốm",
+                                    "Cần giấy xác nhận y tế",
+                                    "Nên chuẩn bị hồ sơ rõ ràng",
+                                ],
+                            },
+                        ],
+                        highlight:
+                            "Bố mẹ có thể sang thăm con du học sinh hợp pháp theo diện visa thăm thân hoặc du lịch.",
+                        tags: ["Visa thăm thân", "Gia đình", "Du học Hàn Quốc"],
+                    },
+                },
+
+                {
+                    id: 45,
+                    keywords: ["gia hạn visa", "gia hạn visa hàn", "visa du học"],
+                    question: "Sang Hàn Quốc rồi có tự gia hạn Visa được không?",
+                    answer: {
+                        intro: "Du học sinh tại Hàn Quốc hoàn toàn có thể tự gia hạn visa khi sắp hết hạn.",
+                        sections: [
+                            {
+                                title: "📄 Quy trình cơ bản",
+                                items: [
+                                    "Đăng ký gia hạn trước khi visa hết hạn",
+                                    "Chuẩn bị giấy tờ theo hướng dẫn của trường",
+                                    "Nộp hồ sơ tại cục xuất nhập cảnh",
+                                ],
+                            },
+                            {
+                                title: "🏫 Hỗ trợ từ trường",
+                                items: [
+                                    "Trường hỗ trợ giấy xác nhận sinh viên",
+                                    "Hướng dẫn quy trình gia hạn",
+                                    "Thông báo thời gian cần thực hiện",
+                                ],
+                            },
+                        ],
+                        highlight: "Nên gia hạn visa sớm để tránh ảnh hưởng tình trạng lưu trú tại Hàn Quốc.",
+                        tags: ["Gia hạn Visa", "Du học Hàn Quốc"],
+                    },
+                },
+
+                {
+                    id: 46,
+                    keywords: ["về việt nam nghỉ hè", "quay lại hàn", "visa còn hạn"],
+                    question: "Đang học có thể về Việt Nam nghỉ hè rồi sang lại không?",
+                    answer: {
+                        intro: "Du học sinh có thể về Việt Nam trong kỳ nghỉ và quay lại Hàn Quốc nếu visa còn hạn.",
+                        sections: [
+                            {
+                                title: "✈️ Điều kiện cần",
+                                items: [
+                                    "Visa còn hiệu lực khi quay lại",
+                                    "Có lịch học rõ ràng",
+                                    "Không vi phạm quy định chuyên cần",
+                                ],
+                            },
+                            {
+                                title: "⚠️ Lưu ý",
+                                items: [
+                                    "Nên về vào kỳ nghỉ lễ hoặc nghỉ hè",
+                                    "Không nên về quá nhiều lần",
+                                    "Kiểm tra hạn visa trước khi mua vé",
+                                ],
+                            },
+                        ],
+                        highlight: "Tỷ lệ chuyên cần thấp có thể ảnh hưởng đến việc gia hạn visa sau này.",
+                        tags: ["Visa", "Nghỉ hè", "Du học Hàn Quốc"],
+                    },
+                },
+
+                {
+                    id: 47,
+                    keywords: ["bảo lãnh vợ chồng", "visa f1", "vợ chồng đi cùng"],
+                    question: "Visa du học sinh có bảo lãnh vợ/chồng đi cùng được không?",
+                    answer: {
+                        intro: "Du học sinh diện D2 trở lên có thể bảo lãnh vợ hoặc chồng sang Hàn Quốc theo diện phù hợp.",
+                        sections: [
+                            {
+                                title: "👨‍👩‍👧 Hình thức bảo lãnh",
+                                items: [
+                                    "Visa thăm thân F1",
+                                    "Visa du lịch ngắn hạn",
+                                    "Thời gian lưu trú tùy từng loại visa",
+                                ],
+                            },
+                            {
+                                title: "📌 Lưu ý",
+                                items: [
+                                    "Visa F1 thường ở được 90–180 ngày",
+                                    "Người đi cùng không được làm thêm",
+                                    "Cần chứng minh quan hệ hợp pháp",
+                                ],
+                            },
+                        ],
+                        highlight: "Visa thăm thân cho vợ/chồng có quy định riêng và không được phép làm thêm.",
+                        tags: ["Visa F1", "Bảo lãnh", "Du học Hàn Quốc"],
+                    },
+                },
+
+                {
+                    id: 48,
+                    keywords: ["mất hộ chiếu", "mất thẻ người nước ngoài", "giấy tờ hàn quốc"],
+                    question: "Bị mất hộ chiếu hoặc thẻ người nước ngoài phải làm sao?",
+                    answer: {
+                        intro: "Nếu bị mất giấy tờ quan trọng tại Hàn Quốc, bạn cần xử lý ngay để tránh ảnh hưởng visa và lưu trú.",
+                        sections: [
+                            {
+                                title: "📘 Mất hộ chiếu",
+                                items: [
+                                    "Trình báo mất tại cảnh sát",
+                                    "Liên hệ Đại sứ quán hoặc Lãnh sự quán Việt Nam",
+                                    "Làm thủ tục cấp lại hộ chiếu",
+                                ],
+                            },
+                            {
+                                title: "🪪 Mất thẻ người nước ngoài",
+                                items: [
+                                    "Liên hệ văn phòng trường",
+                                    "Đăng ký cấp lại tại cục xuất nhập cảnh",
+                                    "Chuẩn bị giấy tờ cá nhân liên quan",
+                                ],
+                            },
+                        ],
+                        highlight: "Nên lưu ảnh chụp các giấy tờ quan trọng để xử lý nhanh hơn khi gặp sự cố.",
+                        tags: ["Hộ chiếu", "ARC", "Du học Hàn Quốc"],
+                    },
+                },
+
+                {
+                    id: 49,
+                    keywords: ["đồ điện tử", "ổ cắm hàn quốc", "mang laptop sang hàn"],
+                    question: "Đồ dùng điện tử từ Việt Nam mang sang có dùng được không?",
+                    answer: {
+                        intro: "Hầu hết đồ điện tử từ Việt Nam đều có thể sử dụng tại Hàn Quốc.",
+                        sections: [
+                            {
+                                title: "🔌 Khác biệt cần lưu ý",
+                                items: [
+                                    "Hàn Quốc dùng ổ cắm Type C/F",
+                                    "Nên mang theo đầu chuyển đổi ổ cắm",
+                                    "Điện áp Hàn Quốc là 220V",
+                                ],
+                            },
+                            {
+                                title: "💻 Thiết bị thường dùng được",
+                                items: ["Laptop", "Điện thoại", "Máy tính bảng và sạc điện tử"],
+                            },
+                        ],
+                        highlight: "Bạn chỉ cần chuẩn bị thêm đầu chuyển ổ cắm là đủ.",
+                        tags: ["Điện tử", "Ổ cắm", "Du học Hàn Quốc"],
+                    },
+                },
+
+                {
+                    id: 50,
+                    keywords: ["giao thông hàn quốc", "tàu điện hàn quốc", "t money"],
+                    question: "Giao thông công cộng ở Hàn Quốc thế nào?",
+                    answer: {
+                        intro: "Hệ thống giao thông công cộng tại Hàn Quốc rất hiện đại, tiện lợi và dễ sử dụng.",
+                        sections: [
+                            {
+                                title: "🚇 Các phương tiện phổ biến",
+                                items: [
+                                    "Tàu điện ngầm phủ rộng tại các thành phố lớn",
+                                    "Xe bus hoạt động dày đặc",
+                                    "Taxi có thể đặt qua Kakao Taxi",
+                                ],
+                            },
+                            {
+                                title: "💳 Thẻ giao thông",
+                                items: [
+                                    "Dùng thẻ T-money cho nhiều phương tiện",
+                                    "Có thể nạp tiền dễ dàng",
+                                    "Được giảm giá khi chuyển tuyến",
+                                ],
+                            },
+                        ],
+                        highlight:
+                            "Tàu điện và xe bus tại Hàn Quốc nổi tiếng đúng giờ và rất thuận tiện cho du học sinh.",
+                        tags: ["Giao thông", "T-money", "Du học Hàn Quốc"],
+                    },
+                },
+            ];
+
+            const QUICK_QUESTIONS = [
+                "Giao thông hàn quốc?",
+                "Bao nhiêu tuổi đi du học hàn?",
+                "Mất bao lâu để bay?",
+                "Chi phí phát sinh?",
+                "Vay tiền du học?",
+                "Chứng minh tài chính?",
+            ];
+
+            const SUGGESTIONS = ["Du học hàn bao nhiêu tiền?", "Hồ sơ du học?", "Rớt visa?", "Đậu visa hàn?"];
+
+            // ===================== UI =====================
+            const messagesWrap = document.getElementById("messagesWrap");
+            const chatInput = document.getElementById("chatInput");
+            const sendBtn = document.getElementById("sendBtn");
+            const bottomAnchor = document.getElementById("bottomAnchor");
+
+            function getTime() {
+                return new Date().toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" });
+            }
+
+            function buildBotBubbleHTML(answer) {
+                let html = `<div style="font-size:13.5px;line-height:1.7;">`;
+                html += `<p style="margin-bottom:8px;color:var(--text)">${answer.intro}</p>`;
+                answer.sections.forEach((sec) => {
+                    html += `<div class="msg-section-title" style="font-size:13px;font-weight:700;color:var(--blue);margin:10px 0 5px;display:flex;align-items:center;gap:5px;">${sec.title}</div>`;
+                    html += `<ul class="msg-list">`;
+                    sec.items.forEach((item) => {
+                        html += `<li>${item}</li>`;
+                    });
+                    html += `</ul>`;
+                });
+                if (answer.highlight) {
+                    html += `<div class="msg-highlight">${answer.highlight}</div>`;
+                }
+                if (answer.tags && answer.tags.length) {
+                    html += `<div style="margin-top:8px;">`;
+                    answer.tags.forEach((t) => {
+                        html += `<span class="msg-tag">${t}</span>`;
+                    });
+                    html += `</div>`;
+                }
+                html += `</div>`;
+                return html;
+            }
+
+            function addMessage(content, role, isHTML = false) {
+                const row = document.createElement("div");
+                row.className = `msg-row ${role}`;
+
+                const avatar = document.createElement("div");
+                avatar.className = `msg-avatar ${role === "bot" ? "bot" : "user-av"}`;
+                avatar.textContent = role === "bot" ? "🤖" : "👤";
+
+                const bubble = document.createElement("div");
+                bubble.className = `msg-bubble ${role === "bot" ? "bot" : "user"}`;
+
+                if (isHTML) {
+                    bubble.innerHTML = content;
+                } else {
+                    const text = document.createElement("span");
+                    text.textContent = content;
+                    bubble.appendChild(text);
+                }
+
+                const time = document.createElement("span");
+                time.className = "msg-time";
+                time.textContent = getTime();
+                bubble.appendChild(time);
+
+                row.appendChild(avatar);
+                row.appendChild(bubble);
+                messagesWrap.insertBefore(row, bottomAnchor);
+                scrollBottom();
+                return row;
+            }
+
+            function addTyping() {
+                const row = document.createElement("div");
+                row.className = "msg-row bot";
+                row.id = "typingRow";
+
+                const avatar = document.createElement("div");
+                avatar.className = "msg-avatar bot";
+                avatar.textContent = "🤖";
+
+                const bubble = document.createElement("div");
+                bubble.className = "typing-bubble";
+                for (let i = 0; i < 3; i++) {
+                    const dot = document.createElement("div");
+                    dot.className = "typing-dot";
+                    bubble.appendChild(dot);
+                }
+
+                row.appendChild(avatar);
+                row.appendChild(bubble);
+                messagesWrap.insertBefore(row, bottomAnchor);
+                scrollBottom();
+            }
+
+            function removeTyping() {
+                const t = document.getElementById("typingRow");
+                if (t) t.remove();
+            }
+
+            function scrollBottom() {
+                requestAnimationFrame(() => {
+                    messagesWrap.scrollTop = messagesWrap.scrollHeight;
+                });
+            }
+
+            // function findAnswer(question) {
+            //   const q = question.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+            //   let best = null, bestScore = 0;
+            //   for (const item of QA_DATA) {
+            //     let score = 0;
+            //     for (const kw of item.keywords) {
+            //       const k = kw.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+            //       if (q.includes(k)) score += k.length;
+            //     }
+            //     if (score > bestScore) { bestScore = score; best = item; }
+            //   }
+            //   return bestScore > 0 ? best : null;
+            // }
+
+            function normalize(text) {
+                return text
+                    .toLowerCase()
+                    .normalize("NFD")
+                    .replace(/[\u0300-\u036f]/g, "") // bỏ dấu
+                    .replace(/[^\w\s]/g, " ") // bỏ ký tự đặc biệt
+                    .replace(/\s+/g, " ")
+                    .trim();
+            }
+
+            function similarity(a, b) {
+                const aWords = normalize(a).split(" ");
+                const bWords = normalize(b).split(" ");
+
+                let match = 0;
+
+                for (const word of aWords) {
+                    if (bWords.includes(word)) {
+                        match++;
+                    }
+                }
+
+                return match / Math.max(aWords.length, bWords.length);
+            }
+
+            function findAnswer(question) {
+                const q = normalize(question);
+
+                let best = null;
+                let bestScore = 0;
+
+                for (const item of QA_DATA) {
+                    let score = 0;
+
+                    // =====================
+                    // 1. Match question title
+                    // =====================
+                    const questionScore = similarity(q, item.question);
+
+                    score += questionScore * 100;
+
+                    // =====================
+                    // 2. Match keywords
+                    // =====================
+                    for (const kw of item.keywords) {
+                        const keywordScore = similarity(q, kw);
+
+                        score += keywordScore * 60;
+
+                        // exact contains bonus
+                        const k = normalize(kw);
+
+                        if (q.includes(k)) {
+                            score += 30;
+                        }
+                    }
+
+                    // =====================
+                    // 3. Save best
+                    // =====================
+                    if (score > bestScore) {
+                        bestScore = score;
+                        best = item;
+                    }
+                }
+
+                // =====================
+                // 4. Threshold
+                // =====================
+
+                // >= 30% giống
+                if (bestScore >= 30) {
+                    return best;
+                }
+
+                return null;
+            }
+
+            function fallbackAnswer(q) {
+                const fallbacks = [
+                    "Xin lỗi, tôi chưa có thông tin về câu hỏi này. Bạn có thể hỏi về: học bổng, visa, chi phí, trường học, tiếng Hàn hoặc cuộc sống tại Hàn Quốc nhé! 😊",
+                    "Câu hỏi hay đó! Nhưng hiện tại tôi chưa có dữ liệu đầy đủ. Hãy thử hỏi về học bổng GKS, chi phí sinh hoạt hoặc quy trình xin visa nhé.",
+                    "Tôi đang học hỏi thêm về chủ đề này. Trong khi đó, bạn có thể liên hệ trực tiếp Lãnh sự quán Hàn Quốc tại TP.HCM: 08-3822-5757 để được hỗ trợ.",
+                ];
+                return fallbacks[Math.floor(Math.random() * fallbacks.length)];
+            }
+
+            async function handleSend(question) {
+                if (!question.trim()) return;
+
+                // Hide welcome + quick on first message
+                document.getElementById("welcomeSection").style.display = "none";
+                document.getElementById("quickSection").style.display = "none";
+
+                addMessage(question, "user");
+                chatInput.value = "";
+                autoResize();
+                sendBtn.disabled = true;
+
+                addTyping();
+                await new Promise((r) => setTimeout(r, 900 + Math.random() * 600));
+                removeTyping();
+
+                const match = findAnswer(question);
+                if (match) {
+                    addMessage(buildBotBubbleHTML(match.answer), "bot", true);
+                } else {
+                    addMessage(fallbackAnswer(question), "bot");
+                }
+
+                sendBtn.disabled = false;
+                chatInput.focus();
+            }
+
+            // Quick chips
+            const chipsContainer = document.getElementById("quickChips");
+            QUICK_QUESTIONS.forEach((q) => {
+                const chip = document.createElement("button");
+                chip.className = "quick-chip";
+                chip.textContent = q;
+                chip.onclick = () => handleSend(q);
+                chipsContainer.appendChild(chip);
+            });
+
+            // Suggestions
+            const sugContainer = document.getElementById("inputSuggestions");
+            SUGGESTIONS.forEach((s) => {
+                const pill = document.createElement("button");
+                pill.className = "sug-pill";
+                pill.textContent = s;
+                pill.onclick = () => {
+                    chatInput.value = s;
+                    chatInput.focus();
+                };
+                sugContainer.appendChild(pill);
+            });
+
+            // Send button
+            sendBtn.onclick = () => handleSend(chatInput.value);
+
+            // Enter key
+            chatInput.addEventListener("keydown", (e) => {
+                if (e.key === "Enter" && !e.shiftKey) {
+                    e.preventDefault();
+                    handleSend(chatInput.value);
+                }
+            });
+
+            // Auto-resize textarea
+            function autoResize() {
+                chatInput.style.height = "auto";
+                chatInput.style.height = Math.min(chatInput.scrollHeight, 120) + "px";
+            }
+            chatInput.addEventListener("input", autoResize);
+
+            // Initial greeting message
+            setTimeout(() => {
+                const greet = buildBotBubbleHTML({
+                    intro: "Chào bạn! 👋 Tôi là trợ lý du học Hàn Quốc. Hãy chọn câu hỏi bên trên hoặc nhập câu hỏi của bạn.",
+                    sections: [
+                        {
+                            title: "📌 Tôi có thể giúp bạn về",
+                            items: [
+                                "Học bổng & tài chính",
+                                "Thủ tục visa & hồ sơ",
+                                "Trường học & ngành học",
+                                "Tiếng Hàn & TOPIK",
+                                "Cuộc sống & chi phí tại Hàn Quốc",
+                            ],
+                        },
+                    ],
+                    tags: ["Miễn phí", "Trả lời ngay", "24/7"],
+                });
+                addMessage(greet, "bot", true);
+            }, 400);
+        </script>
+    </body>
+</html>
